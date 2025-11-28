@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Edad</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #6a5acd, #00aaff);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            color: #fff;
+            width: 350px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #ffcb00;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Calculadora de Edad</h2>
+        <input type="number" id="nacimiento" placeholder="Año de nacimiento" />
+        <input type="number" id="actual" placeholder="Año actual" />
+        <button onclick="calcularEdad()">Calcular</button>
+
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        function calcularEdad() {
+            const nacimiento = document.getElementById('nacimiento').value;
+            const actual = document.getElementById('actual').value;
+            const resultado = document.getElementById('resultado');
+
+            if (!nacimiento || !actual) {
+                resultado.textContent = "Por favor llena ambos campos";
+                return;
+            }
+
+            const edad = actual - nacimiento;
+
+            if (edad < 0) {
+                resultado.textContent = "Los datos no son válidos";
+                return;
+            }
+
+            resultado.textContent = `Tienes ${edad} años`;
+        }
+    </script>
+</body>
+</html>
